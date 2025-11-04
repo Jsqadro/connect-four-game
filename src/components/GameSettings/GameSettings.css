@@ -1,0 +1,211 @@
+.game-settings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-settings--modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-settings__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 50%);
+    backdrop-filter: blur(4px);
+    animation: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.game-settings__content {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 30%);
+    max-width: 400px;
+    width: 100%;
+    position: relative;
+    z-index: 1001;
+    animation: slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.game-settings__title {
+    margin: 0 0 24px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+.game-settings__field {
+    margin-bottom: 32px;
+}
+
+.game-settings__label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.5;
+}
+
+.game-settings__input-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-settings__select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    background: white;
+    color: #1f2937;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.game-settings__select:hover {
+    border-color: #9ca3af;
+}
+
+.game-settings__select:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgb(139 92 246 / 10%);
+}
+
+.game-settings__slider {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.game-settings__slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.game-settings__slider::-webkit-slider-thumb:hover {
+    background: #7c3aed;
+}
+
+.game-settings__slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.game-settings__slider::-moz-range-thumb:hover {
+    background: #7c3aed;
+}
+
+.game-settings__value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #8b5cf6;
+    min-width: 40px;
+    text-align: center;
+}
+
+.game-settings__range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+.game-settings__actions {
+    display: flex;
+    gap: 12px;
+}
+
+.game-settings__save-button,
+.game-settings__start-button {
+    flex: 1;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-settings__save-button:hover,
+.game-settings__start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(139 92 246 / 40%);
+}
+
+.game-settings__save-button:active,
+.game-settings__start-button:active {
+    transform: translateY(0);
+}
+
+.game-settings__cancel-button {
+    flex: 1;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.game-settings__cancel-button:hover {
+    background: #e0e0e0;
+}

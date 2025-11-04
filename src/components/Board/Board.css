@@ -1,0 +1,210 @@
+:root {
+    --cell-size: 70px;
+    --cell-margin: 5px;
+    --board-padding: 20px;
+    --chip-size: 60px;
+    --chip-offset: 10px;
+}
+
+@media (width <= 768px) {
+    :root {
+        --cell-size: 50px;
+        --cell-margin: 4px;
+        --board-padding: 15px;
+        --chip-size: 42px;
+        --chip-offset: 8px;
+    }
+}
+
+@media (width <= 480px) {
+    :root {
+        --cell-size: 40px;
+        --cell-margin: 3px;
+        --board-padding: 10px;
+        --chip-size: 34px;
+        --chip-offset: 6px;
+    }
+}
+
+.board {
+    position: relative;
+    display: inline-block;
+    background: transparent;
+    padding: var(--board-padding);
+    border-radius: 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.board__container {
+    position: relative;
+    display: inline-block;
+}
+
+.board__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(
+        var(--board-cols, 7) * (var(--cell-size) + 2 * var(--cell-margin)) + 2 *
+            var(--board-padding)
+    );
+    height: calc(
+        var(--board-rows, 6) * (var(--cell-size) + 2 * var(--cell-margin)) + 2 *
+            var(--board-padding)
+    );
+    background: linear-gradient(135deg, rgb(139 92 246 / 15%) 0%, rgb(124 58 237 / 25%) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 2px solid rgb(167 139 250 / 30%);
+    box-shadow:
+        0 20px 60px rgb(0 0 0 / 30%),
+        inset 0 1px 0 rgb(255 255 255 / 10%);
+    z-index: 1;
+}
+
+.board__chips-layer {
+    position: absolute;
+    top: var(--board-padding);
+    left: var(--board-padding);
+    width: calc(var(--board-cols, 7) * (var(--cell-size) + 2 * var(--cell-margin)));
+    height: calc(var(--board-rows, 6) * (var(--cell-size) + 2 * var(--cell-margin)));
+    z-index: 2;
+    pointer-events: none;
+    overflow: visible;
+    mask-composite: add;
+    mask-composite: source-over;
+}
+
+.board__row {
+    display: flex;
+}
+
+.board__cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    margin: var(--cell-margin);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        inset 0 0 0 4px rgb(255 255 255 / 15%),
+        inset 0 6px 12px rgb(0 0 0 / 40%);
+    pointer-events: auto;
+    z-index: 4;
+}
+
+.board__cell:hover {
+    box-shadow:
+        inset 0 0 0 4px rgb(167 139 250 / 50%),
+        inset 0 6px 12px rgb(0 0 0 / 40%),
+        0 0 20px rgb(167 139 250 / 30%);
+    transform: scale(1.05);
+}
+
+.chip {
+    position: absolute;
+    width: var(--chip-size);
+    height: var(--chip-size);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    box-sizing: border-box;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 30%));
+    transition: opacity 0.2s ease;
+}
+
+.chip__symbol {
+    font-size: calc(var(--chip-size) * 0.53);
+    font-weight: bold;
+}
+
+.chip--player-1 {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border: 3px solid var(--color-primary-light);
+    box-shadow:
+        inset 0 2px 4px rgb(255 255 255 / 30%),
+        inset 0 -2px 4px rgb(0 0 0 / 20%);
+}
+
+.chip--player-1 .chip__symbol {
+    color: white;
+    text-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+}
+
+.chip--player-2 {
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    border: 3px solid #888;
+    box-shadow:
+        inset 0 2px 4px rgb(255 255 255 / 80%),
+        inset 0 -2px 4px rgb(0 0 0 / 10%);
+}
+
+.chip--player-2 .chip__symbol {
+    color: #333;
+    text-shadow: 0 1px 2px rgb(255 255 255 / 50%);
+}
+
+.chip--preview {
+    opacity: 0.5;
+    animation: preview-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes preview-pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.02);
+    }
+}
+
+.chip--dropping {
+    animation: drop 0.6s cubic-bezier(0.34, 1, 0.64, 1);
+    animation-fill-mode: backwards;
+}
+
+@keyframes drop {
+    0% {
+        transform: translateY(-500px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.chip--winning {
+    animation: winning-pulse 1s ease-in-out infinite;
+}
+
+@keyframes winning-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 4px 8px rgb(0 0 0 / 30%)) drop-shadow(0 0 0 rgb(167 139 250 / 0%));
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 6px 12px rgb(0 0 0 / 40%))
+            drop-shadow(0 0 20px rgb(167 139 250 / 80%));
+    }
+}
